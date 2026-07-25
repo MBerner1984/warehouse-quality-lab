@@ -1,7 +1,7 @@
 {
-  "name": "warehouse-quality-lab",
+  "name": "game-quality-lab",
   "version": "1.0.0",
-  "description": "Dieses Repository dokumentiert meinen langfristigen Lernpfad im Bereich Software Quality Engineering.",
+  "description": "A learning project for software engineering and quality engineering through video game mechanics.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

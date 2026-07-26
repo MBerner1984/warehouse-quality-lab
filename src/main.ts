@@ -1,53 +1,55 @@
 const projectName = "Game Quality Lab";
-
 const playerName = "Aiden";
 
 let playerHealth = 100;
-let experience = 120;
+let experience = 0;
 let level = 1;
 
-console.log(`${projectName} gestartet.`);
-console.log(`Spieler: ${playerName}`);
-console.log(`Level: ${level}`);
-console.log(`Lebenspunkte: ${playerHealth}`);
-
-playerHealth = playerHealth - 120;
-
-console.log("Ein Slime greift an!");
-
-if (playerHealth < 0) {
-    playerHealth = 0;
+function showPlayerStatus() {
+    console.log(`Spieler: ${playerName}`);
+    console.log(`Level: ${level}`);
+    console.log(`Lebenspunkte: ${playerHealth}`);
+    console.log(`Erfahrung: ${experience}`);
 }
 
-console.log(`Lebenspunkte: ${playerHealth}`);
+console.log(`${projectName} gestartet.`);
+showPlayerStatus();
 
-if (playerHealth <= 0) {
-    console.log("Game Over");
-} else {
-    playerHealth = playerHealth + 20;
-    console.log("Aiden benutzt einen Heiltrank.");
+function takeDamage(damage: number) {
+    playerHealth = playerHealth - damage;
+
+    if (playerHealth < 0) {
+        playerHealth = 0;
+    }
+
+    console.log(`Aiden erleidet ${damage} Schaden.`);
     console.log(`Lebenspunkte: ${playerHealth}`);
 }
 
-if (experience >= 100) {
-    level = level + 1;
-    experience = experience - 100;
-
-    console.log("Level Up!");
+function isPlayerAlive(): boolean {
+    return playerHealth > 0;
 }
 
-console.log(`Level: ${level}`);
-console.log(`Erfahrung: ${experience}`);
+console.log(isPlayerAlive());
 
-const bossUnlocked = true;
+function runGameTurn() {
+    takeDamage(30);
 
-if (level >= 2 && bossUnlocked) {
+    if (!isPlayerAlive()) {
+        console.log("Game Over");
+        return;
+    }
+
+    experience = experience + 120;
+
+    if (experience >= 100) {
+        level = level + 1;
+        experience = experience - 100;
+        console.log("Level Up!");
+    }
+
     console.log("Der Boss erscheint!");
-}
-
-const completedQuest = false;
-const defeatedDragon = true;
-
-if (completedQuest || defeatedDragon) {
     console.log("Belohnung erhalten!");
 }
+
+runGameTurn();

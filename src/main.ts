@@ -1,5 +1,10 @@
 const projectName = "Game Quality Lab";
 const playerName = "Aiden";
+const inventory = [
+    "Holzschwert",
+    "Heiltrank",
+    "Schlüssel"
+];
 
 let playerHealth = 100;
 let experience = 0;
@@ -10,6 +15,8 @@ function showPlayerStatus() {
     console.log(`Level: ${level}`);
     console.log(`Lebenspunkte: ${playerHealth}`);
     console.log(`Erfahrung: ${experience}`);
+    console.log("Inventar:");
+    console.log(inventory);
 }
 
 console.log(`${projectName} gestartet.`);
@@ -53,3 +60,18 @@ function runGameTurn() {
 }
 
 runGameTurn();
+inventory.push("Eisenhelm");
+console.log(inventory);
+
+inventory.push("Goldmünze");
+inventory.push("Mana-Trank");
+inventory.push("Lederrüstung");
+inventory.push("Fackel");
+inventory.push("Silberring");
+console.log(inventory.length);
+
+console.log("Inventar:");
+
+for (let i = 0; i < inventory.length; i++) {
+    console.log("- " + inventory[i]);
+}

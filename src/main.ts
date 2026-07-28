@@ -1,35 +1,34 @@
 const projectName = "Game Quality Lab";
 const playerName = "Aiden";
+
 const inventory = [
     "Holzschwert",
     "Heiltrank",
-    "Schlüssel"
+    "Schlüssel",
+    "Eisenhelm",
+    "Goldmünze",
+    "Mana-Trank"
 ];
 
 let playerHealth = 100;
 let experience = 0;
 let level = 1;
 
-function showPlayerStatus() {
+function showPlayerStatus(): void {
     console.log(`Spieler: ${playerName}`);
     console.log(`Level: ${level}`);
     console.log(`Lebenspunkte: ${playerHealth}`);
     console.log(`Erfahrung: ${experience}`);
-    console.log("Inventar:");
-    console.log(inventory);
 }
 
-console.log(`${projectName} gestartet.`);
-showPlayerStatus();
-
-function takeDamage(damage: number) {
+function takeDamage(damage: number): void {
     playerHealth = playerHealth - damage;
 
     if (playerHealth < 0) {
         playerHealth = 0;
     }
 
-    console.log(`Aiden erleidet ${damage} Schaden.`);
+    console.log(`${playerName} erleidet ${damage} Schaden.`);
     console.log(`Lebenspunkte: ${playerHealth}`);
 }
 
@@ -37,9 +36,7 @@ function isPlayerAlive(): boolean {
     return playerHealth > 0;
 }
 
-console.log(isPlayerAlive());
-
-function runGameTurn() {
+function runGameTurn(): void {
     takeDamage(30);
 
     if (!isPlayerAlive()) {
@@ -59,19 +56,47 @@ function runGameTurn() {
     console.log("Belohnung erhalten!");
 }
 
-runGameTurn();
-inventory.push("Eisenhelm");
-console.log(inventory);
+function hasItem(searchedItem: string): boolean {
+    for (let i = 0; i < inventory.length; i++) {
+        if (inventory[i] === searchedItem) {
+            return true;
+        }
+    }
 
-inventory.push("Goldmünze");
-inventory.push("Mana-Trank");
-inventory.push("Lederrüstung");
-inventory.push("Fackel");
-inventory.push("Silberring");
-console.log(inventory.length);
-
-console.log("Inventar:");
-
-for (let i = 0; i < inventory.length; i++) {
-    console.log("- " + inventory[i]);
+    return false;
 }
+
+function enterAbandonedMine(): void {
+    console.log(`${playerName} steht vor der verlassenen Mine.`);
+
+    if (hasItem("Schlüssel") || hasItem("Dietrich-Set")) {
+        console.log(`${playerName} öffnet das Tor.`);
+        console.log(`${playerName} betritt die verlassene Mine.`);
+    } else {
+        console.log("Das Tor ist verschlossen.");
+    }
+}
+
+function showInventory(): void {
+    console.log("Inventar:");
+
+    for (let i = 0; i < inventory.length; i++) {
+        console.log(`- ${inventory[i]}`);
+    }
+
+    console.log(`Anzahl: ${inventory.length}`);
+}
+
+console.log(`${projectName} gestartet.`);
+
+showPlayerStatus();
+showInventory();
+
+console.log(`Spieler lebt: ${isPlayerAlive()}`);
+
+runGameTurn();
+
+console.log(`Schlüssel vorhanden: ${hasItem("Schlüssel")}`);
+console.log(`Drachenzahn vorhanden: ${hasItem("Drachenzahn")}`);
+
+enterAbandonedMine();

@@ -87,6 +87,30 @@ function showInventory(): void {
     console.log(`Anzahl: ${inventory.length}`);
 }
 
+function useItem(itemName: string): boolean {
+    const itemIndex = inventory.indexOf(itemName);
+
+    if (itemIndex === -1) {
+        console.log(`${itemName} ist nicht im Inventar.`);
+        return false;
+    }
+
+    inventory.splice(itemIndex, 1);
+
+    if (itemName === "Heiltrank") {
+        playerHealth = playerHealth + 30;
+
+        if (playerHealth > 100) {
+            playerHealth = 100;
+        }
+
+        console.log(`Lebenspunkte: ${playerHealth}`);
+    }
+
+    console.log(`${itemName} wurde verwendet.`);
+    return true;
+}
+
 console.log(`${projectName} gestartet.`);
 
 showPlayerStatus();
@@ -100,3 +124,13 @@ console.log(`Schlüssel vorhanden: ${hasItem("Schlüssel")}`);
 console.log(`Drachenzahn vorhanden: ${hasItem("Drachenzahn")}`);
 
 enterAbandonedMine();
+
+takeDamage(50);
+
+console.log(`Heiltrank vorhanden: ${hasItem("Heiltrank")}`);
+
+useItem("Heiltrank");
+
+console.log(`Heiltrank vorhanden: ${hasItem("Heiltrank")}`);
+
+showInventory();

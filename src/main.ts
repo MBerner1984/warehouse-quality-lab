@@ -1,5 +1,18 @@
 const projectName = "Game Quality Lab";
-const playerName = "Aiden";
+
+type Player = {
+    name: string;
+    health: number;
+    experience: number;
+    level: number;
+};
+
+const player: Player = {
+    name: "Aiden",
+    health: 100,
+    experience: 0,
+    level: 1
+};
 
 const inventory = [
     "Holzschwert",
@@ -10,30 +23,26 @@ const inventory = [
     "Mana-Trank"
 ];
 
-let playerHealth = 100;
-let experience = 0;
-let level = 1;
-
-function showPlayerStatus(): void {
-    console.log(`Spieler: ${playerName}`);
-    console.log(`Level: ${level}`);
-    console.log(`Lebenspunkte: ${playerHealth}`);
-    console.log(`Erfahrung: ${experience}`);
+function showPlayerStatus(currentPlayer: Player): void {
+    console.log(`Spieler: ${currentPlayer.name}`);
+    console.log(`Level: ${currentPlayer.level}`);
+    console.log(`Lebenspunkte: ${currentPlayer.health}`);
+    console.log(`Erfahrung: ${currentPlayer.experience}`);
 }
 
 function takeDamage(damage: number): void {
-    playerHealth = playerHealth - damage;
+    player.health = player.health - damage;
 
-    if (playerHealth < 0) {
-        playerHealth = 0;
+    if (player.health < 0) {
+        player.health = 0;
     }
 
-    console.log(`${playerName} erleidet ${damage} Schaden.`);
-    console.log(`Lebenspunkte: ${playerHealth}`);
+    console.log(`${player.name} erleidet ${damage} Schaden.`);
+    console.log(`Lebenspunkte: ${player.health}`);
 }
 
 function isPlayerAlive(): boolean {
-    return playerHealth > 0;
+    return player.health > 0;
 }
 
 function runGameTurn(): void {
@@ -44,11 +53,11 @@ function runGameTurn(): void {
         return;
     }
 
-    experience = experience + 120;
+    player.experience = player.experience + 120;
 
-    if (experience >= 100) {
-        level = level + 1;
-        experience = experience - 100;
+    if (player.experience >= 100) {
+        player.level = player.level + 1;
+        player.experience = player.experience - 100;
         console.log("Level Up!");
     }
 
@@ -67,11 +76,11 @@ function hasItem(searchedItem: string): boolean {
 }
 
 function enterAbandonedMine(): void {
-    console.log(`${playerName} steht vor der verlassenen Mine.`);
+    console.log(`${player.name} steht vor der verlassenen Mine.`);
 
     if (hasItem("Schlüssel") || hasItem("Dietrich-Set")) {
-        console.log(`${playerName} öffnet das Tor.`);
-        console.log(`${playerName} betritt die verlassene Mine.`);
+        console.log(`${player.name} öffnet das Tor.`);
+        console.log(`${player.name} betritt die verlassene Mine.`);
     } else {
         console.log("Das Tor ist verschlossen.");
     }
@@ -98,13 +107,13 @@ function useItem(itemName: string): boolean {
     inventory.splice(itemIndex, 1);
 
     if (itemName === "Heiltrank") {
-        playerHealth = playerHealth + 30;
+        player.health = player.health + 30;
 
-        if (playerHealth > 100) {
-            playerHealth = 100;
+        if (player.health > 100) {
+            player.health = 100;
         }
 
-        console.log(`Lebenspunkte: ${playerHealth}`);
+        console.log(`Lebenspunkte: ${player.health}`);
     }
 
     console.log(`${itemName} wurde verwendet.`);
@@ -113,7 +122,7 @@ function useItem(itemName: string): boolean {
 
 console.log(`${projectName} gestartet.`);
 
-showPlayerStatus();
+showPlayerStatus(player);
 showInventory();
 
 console.log(`Spieler lebt: ${isPlayerAlive()}`);
